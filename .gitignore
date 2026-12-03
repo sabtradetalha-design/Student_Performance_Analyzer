@@ -1,0 +1,14 @@
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Python / Colab local artifacts
+__pycache__/
+*.pyc
+venv/
+.env

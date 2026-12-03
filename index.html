@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Performance Analyzer using a Decision Tree model exported from Google Colab.">
+  <title>Student Performance Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">SP</div><div><strong>Student Analytics</strong><span>Performance Analyzer</span></div></div>
+      <nav>
+        <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a class="nav-link" href="#predictor">◎ <span>Predict Performance</span></a>
+        <a class="nav-link" href="#about">ⓘ <span>About Project</span></a>
+      </nav>
+      <div class="sidebar-note"><span class="status-dot"></span> Local application<br><small>Your data stays in this browser.</small></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">STUDENT INSIGHTS</p><h1>Student Performance Analyzer</h1><p class="muted">Explore exam trends and estimate a performance category.</p></div>
+        <div class="model-status" id="modelStatus"><span class="status-dot warning"></span><span>Checking model…</span></div>
+      </header>
+
+      <section id="dashboard" class="section">
+        <div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Dataset dashboard</h2></div><span class="pill">Kaggle · Students Performance in Exams</span></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-label">Student records</span><strong>1,000</strong><span class="stat-foot">Rows in the original dataset</span></article>
+          <article class="stat-card"><span class="stat-label">Original columns</span><strong>8</strong><span class="stat-foot">5 categorical · 3 exam scores</span></article>
+          <article class="stat-card"><span class="stat-label">Exam subjects</span><strong>3</strong><span class="stat-foot">Math, reading and writing</span></article>
+          <article class="stat-card"><span class="stat-label">Prediction inputs</span><strong>5</strong><span class="stat-foot">Background and preparation fields</span></article>
+        </div>
+        <div class="panel chart-panel">
+          <div class="panel-title"><div><h3>Average exam scores</h3><p class="muted">Summary values for the full Kaggle dataset</p></div><span class="pill">Score out of 100</span></div>
+          <div class="chart" role="img" aria-label="Average scores: math 66.09, reading 69.17, writing 68.05">
+            <div class="chart-row"><span>Math</span><div class="bar-track"><div class="bar math-bar" style="width:66.09%"></div></div><b>66.09</b></div>
+            <div class="chart-row"><span>Reading</span><div class="bar-track"><div class="bar reading-bar" style="width:69.17%"></div></div><b>69.17</b></div>
+            <div class="chart-row"><span>Writing</span><div class="bar-track"><div class="bar writing-bar" style="width:68.05%"></div></div><b>68.05</b></div>
+          </div>
+          <p class="chart-foot">These are descriptive dataset averages, not predictions for an individual student.</p>
+        </div>
+      </section>
+
+      <section id="predictor" class="section">
+        <div class="section-heading"><div><p class="eyebrow">MACHINE LEARNING</p><h2>Predict student performance</h2><p class="muted">Enter the five features used when training the Colab model.</p></div></div>
+        <div class="predict-layout">
+          <form id="predictionForm" class="panel form-panel">
+            <div class="field-grid">
+              <label>Gender<select name="gender" required><option value="female">Female</option><option value="male">Male</option></select></label>
+              <label>Race / ethnicity<select name="race/ethnicity" required><option value="group A">Group A</option><option value="group B" selected>Group B</option><option value="group C">Group C</option><option value="group D">Group D</option><option value="group E">Group E</option></select></label>
+              <label class="wide">Parental level of education<select name="parental level of education" required><option value="bachelor's degree">Bachelor's degree</option><option value="some college">Some college</option><option value="master's degree">Master's degree</option><option value="associate's degree">Associate's degree</option><option value="high school">High school</option><option value="some high school">Some high school</option></select></label>
+              <label>Lunch<select name="lunch" required><option value="standard">Standard</option><option value="free/reduced">Free / reduced</option></select></label>
+              <label>Test preparation course<select name="test preparation course" required><option value="none">None</option><option value="completed">Completed</option></select></label>
+            </div>
+            <button class="primary-button" type="submit" id="predictButton">Predict performance <span>→</span></button>
+            <p class="form-hint">This is an educational estimate based on patterns in the training dataset. It is not a formal assessment.</p>
+            <div id="errorMessage" class="message error-message" role="alert" hidden></div>
+          </form>
+          <aside class="panel result-panel" aria-live="polite">
+            <p class="eyebrow">PREDICTION RESULT</p>
+            <div id="resultEmpty" class="empty-state"><div class="empty-icon">◎</div><h3>Ready when you are</h3><p>Complete the student information form and select Predict performance.</p></div>
+            <div id="resultContent" hidden>
+              <p class="muted result-label">Predicted category</p><div id="predictedCategory" class="result-category">—</div>
+              <p class="muted">Model class probabilities</p><div id="probabilityList" class="probability-list"></div>
+              <p class="chart-foot">Probabilities describe the model's estimated class distribution, not certainty about a student's future result.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="about" class="section about-panel panel">
+        <p class="eyebrow">ABOUT THIS PROJECT</p><h2>How it works</h2>
+        <p>The model is trained in Google Colab using Scikit-learn. The exported <code>model.json</code> stores the trained decision-tree rules, class order and one-hot encoding configuration. This page loads those rules and evaluates them in JavaScript. No model training happens in this frontend.</p>
+        <p class="muted">Performance categories are project-defined: Low (average below 60), Medium (60 to below 80), and High (80–100). The predictor uses demographic and test-preparation inputs only; it does not ask for exam scores.</p>
+      </section>
+      <footer>Student Performance Analyzer · Built with HTML, CSS and JavaScript</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
